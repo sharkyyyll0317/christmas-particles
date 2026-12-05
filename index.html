@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <title>Merry Christmas</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="stage" data-galaxy="true" aria-label="Merry Christmas">
+    <canvas id="scene" tabindex="0" aria-label="轻点星海，点亮圣诞树" aria-describedby="scene-hint"></canvas>
+    <p id="scene-hint" hidden>轻点星海，点亮圣诞树</p>
+    <div class="scene-controls" hidden>
+      <button id="return-galaxy" class="icon-button" type="button" aria-label="重回星海" title="重回星海" hidden>
+        <span aria-hidden="true">✧</span>
+      </button>
+      <button id="mute" class="icon-button" type="button" aria-label="静音" aria-pressed="false" title="静音" hidden>
+        <span aria-hidden="true">♪</span>
+      </button>
+    </div>
+    <p id="loading" role="status">正在点亮星海…</p>
+    <section id="fallback" class="notice" aria-labelledby="fallback-title" hidden>
+      <h1 id="fallback-title" tabindex="-1">暂时无法显示场景</h1>
+      <p id="fallback-detail">请检查网络连接，然后重新加载。</p>
+      <a href="./">重新加载</a>
+    </section>
+    <dialog id="gift-card" aria-labelledby="gift-title" aria-describedby="gift-blessing">
+      <h2 id="gift-title">圣诞快乐</h2>
+      <p id="gift-blessing"></p>
+      <button type="button" id="close-gift">合上礼盒</button>
+    </dialog>
+    <noscript>
+      <p class="notice">请启用 JavaScript 后重新加载页面。</p>
+    </noscript>
+  </main>
+  <script type="module">
+    import('./main.js').catch(() => {
+      document.querySelector('#loading').hidden = true;
+      document.querySelector('#fallback').hidden = false;
+      document.querySelector('#fallback-title').focus();
+    });
+  </script>
+</body>
+</html>
