@@ -5,7 +5,7 @@ import { sampleTree } from './tree-data.js';
 import { bindParticleInteractions } from './interactions.js';
 
 const messages = {
-  dependency: '无法从 jsDelivr 加载 Three.js 或场景组件。请检查网络连接或浏览器拦截设置，再重新加载。',
+  dependency: '无法加载 Three.js 场景组件。请检查网络连接后重新加载。',
   webgl: '无法启动 WebGL 2。请启用浏览器硬件加速，或换用支持 WebGL 2 的浏览器后重试。',
   lost: 'WebGL 上下文已丢失。请重新加载页面。如果问题反复出现，请关闭其他占用显卡的页面。',
   render: '场景渲染遇到问题。请重新加载页面后重试。'
@@ -14,7 +14,7 @@ const messages = {
 function loadDependencies() {
   let timer;
   const timeout = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error('Three.js load timed out')), 12000);
+    timer = setTimeout(() => reject(new Error('Three.js load timed out')), 25000);
   });
   const modules = Promise.all([
     import('three'),
