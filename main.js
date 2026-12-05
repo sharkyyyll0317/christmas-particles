@@ -34,6 +34,7 @@ async function start() {
   const fallback = document.querySelector('#fallback');
   const sceneControls = document.querySelector('.scene-controls');
   const hint = document.querySelector('#scene-hint');
+  const swipeHint = document.querySelector('#swipe-hint');
   let renderer;
   let composer;
   let controls;
@@ -51,6 +52,7 @@ async function start() {
     sceneControls.hidden = true;
     composer?.dispose();
     hint.hidden = true;
+    swipeHint.hidden = true;
     canvas.hidden = true;
     loading.hidden = true;
     document.querySelector('#fallback-detail').textContent = messages[reason];
@@ -161,6 +163,7 @@ async function start() {
     sceneControls.hidden = false;
     bindMuteButton(document.querySelector('#mute'));
     hint.hidden = false;
+    swipeHint.hidden = false;
   } catch {
     showError('render');
   }

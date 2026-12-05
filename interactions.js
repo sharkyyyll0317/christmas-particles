@@ -1,4 +1,4 @@
-import { playBell, playGiftChord, playRevealChime, playStockingSparkle } from './audio.js';
+import { playBell, playGiftChord, playRevealChime, playStockingSparkle, startMusicIfAllowed, unlockAudioSync } from './audio.js';
 
 const blessings = [
   '愿这个冬夜的灯火照亮你的归途，也照暖你牵挂的人。',
@@ -45,6 +45,7 @@ export function bindParticleInteractions(THREE, canvas, camera, particleScene, h
   function setGift(value) {
     if (giftOpen === value) return;
     giftOpen = value;
+    stage.dataset.gift = String(value);
     if (value) {
       restoreFocus = document.activeElement;
       blessing.textContent = blessings[blessingIndex];
@@ -79,8 +80,10 @@ export function bindParticleInteractions(THREE, canvas, camera, particleScene, h
   };
 
   function reveal() {
+    unlockAudioSync();
     setGalaxy(false);
     void playRevealChime();
+    void startMusicIfAllowed();
   }
 
   returnGalaxy.addEventListener('click', () => {
@@ -175,14 +178,17 @@ export function bindParticleInteractions(THREE, canvas, camera, particleScene, h
     const singleTouch = event.pointerType === 'touch' && pointers.size === 1;
     if (singleTouch && !multiTouch) pointAt(event);
     // OrbitControls receives all presses and releases, and moves only for deliberate rotation or pinch.
-    if (singleTouch || (!multiTouch && !press.moved)) event.stopImmediatePropagation();
+    if (!multiTouch && !press.moved) event.stopImmediatePropagation();
   }
 
   function endPress(event, canTap) {
     const press = pointers.get(event.pointerId);
     if (!press) return;
     pointers.delete(event.pointerId);
-    if (canTap && event.button === 0 && !multiTouch && !press.moved && !movedTooFar(event, press)) pick(event);
+    if (canTap && event.button === 0 && !multiTouch && !press.moved && !movedTooFar(event, press)) {
+      unlockAudioSync();
+      pick(event);
+    }
     if (pointers.size === 0) {
       multiTouch = false;
       pointerActive = false;
